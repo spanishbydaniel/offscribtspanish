@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Off Script Spanish — with Daniel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #162233;
+    --blue-deep: #1A3A5C;
+    --cream: #F5F0E8;
+    --cream-warm: #EDE8DC;
+    --amber: #C8922A;
+    --amber-light: #E8B050;
+    --amber-pale: #FDF3E0;
+    --white: #FFFFFF;
+    --text-dark: #0D1B2A;
+    --text-mid: #3A4A5C;
+    --text-muted: #6B7C8D;
+    --border: rgba(13,27,42,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-logo span {
+    color: var(--amber);
+    font-style: italic;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav ul a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--amber); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--cream) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--blue-deep) !important; color: var(--cream) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55%;
+    height: 120%;
+    background: var(--navy);
+    border-radius: 40% 0 0 40%;
+    z-index: 0;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--amber-pale);
+    border: 1px solid rgba(200,146,42,0.3);
+    color: var(--amber);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--navy);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--amber-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--amber); }
+
+  .btn-ghost::after { content: '→'; }
+
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .hero-photo-frame {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 3/4;
+    border-radius: 24px;
+    background: var(--navy-mid);
+    border: 2px solid rgba(200,146,42,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .photo-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(200,146,42,0.2);
+    border: 2px dashed rgba(200,146,42,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  .hero-photo-placeholder p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .hero-badge {
+    background: var(--amber);
+    color: var(--navy);
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+  }
+
+  .hero-badge .num {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-badge .label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255,255,255,0.6);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--navy);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* SECTION BASE */
+  section { padding: 5rem 4rem; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--amber); }
+
+  .section-body {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* PROBLEM */
+  .problem {
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .problem .section-title { color: var(--cream); }
+  .problem .section-body { color: rgba(245,240,232,0.7); max-width: 100%; }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .problem-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .problem-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .problem-card:hover { border-color: rgba(200,146,42,0.4); }
+
+  .problem-card .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(200,146,42,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  .problem-card h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .problem-card p {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.6;
+  }
+
+  /* METHOD */
+  .method {
+    background: var(--cream);
+    max-width: 100%;
+  }
+
+  .method-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .method-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+  }
+
+  .bubbles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .bubble-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .bubble-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(13,27,42,0.1);
+  }
+
+  .bubble-card:nth-child(2) { margin-top: 1.5rem; }
+  .bubble-card:nth-child(5) { margin-top: 1.5rem; }
+
+  .bubble-emoji {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .bubble-card h4 {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.35rem;
+  }
+
+  .bubble-card p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .method-explainer {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .method-explainer-label {
+    font-family: 'Fraunces', serif;
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: var(--amber);
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  .method-explainer-text {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.75);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .method-explainer-text strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--cream-warm);
+  }
+
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-photo {
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(200,146,42,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-photo-placeholder {
+    color: rgba(245,240,232,0.3);
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .about-photo-placeholder p {
+    font-size: 0.8rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-top: 0.75rem;
+  }
+
+  .about-photo-badge {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    background: rgba(200,146,42,0.95);
+    color: var(--navy);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .about-photo-badge .badge-icon { font-size: 1.25rem; }
+
+  .about-photo-badge .badge-text {
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .credential {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+
+  .credential::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* PODCAST */
+  .podcast {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .podcast::before {
+    content: 'OFF SCRIPT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Fraunces', serif;
+    font-size: 14vw;
+    font-weight: 600;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.03em;
+  }
+
+  .podcast-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .podcast .section-title { color: var(--cream); }
+  .podcast .section-body { color: rgba(245,240,232,0.65); }
+
+  .podcast-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,146,42,0.3);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .podcast-art {
+    width: 80px;
+    height: 80px;
+    background: var(--amber);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .podcast-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  .podcast-card .tagline {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 1.75rem;
+  }
+
+  .launch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200,146,42,0.2);
+    border: 1px solid rgba(200,146,42,0.4);
+    color: var(--amber-light);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .waitlist-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .waitlist-form input {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 0.85rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .waitlist-form input::placeholder { color: rgba(245,240,232,0.35); }
+  .waitlist-form input:focus { border-color: rgba(200,146,42,0.6); }
+
+  .waitlist-form button {
+    background: var(--amber);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.85rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .waitlist-form button:hover { background: var(--amber-light); }
+
+  /* PRICING */
+  .pricing {
+    background: var(--cream);
+  }
+
+  .pricing-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .pricing-header .section-body {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .price-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: transform 0.2s;
+  }
+
+  .price-card:hover { transform: translateY(-4px); }
+
+  .price-card.featured {
+    background: var(--navy);
+    border-color: transparent;
+    transform: scale(1.03);
+  }
+
+  .price-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+
+  .price-card.featured .plan-name { color: rgba(245,240,232,0.6); }
+  .price-card.featured .price-amount { color: var(--cream); }
+  .price-card.featured .price-note { color: rgba(245,240,232,0.4); }
+  .price-card.featured .feature-item { color: rgba(245,240,232,0.75); border-color: rgba(255,255,255,0.08); }
+  .price-card.featured .feature-item::before { background: var(--amber); }
+
+  .plan-badge {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+
+  .plan-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .price-amount {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .price-amount sup {
+    font-size: 1.25rem;
+    vertical-align: super;
+  }
+
+  .price-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .price-per {
+    font-size: 0.78rem;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 1.75rem;
+    display: block;
+  }
+
+  .features-list {
+    list-style: none;
+    margin-bottom: 1.75rem;
+  }
+
+  .feature-item {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .feature-item::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--amber);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .feature-item:last-child { border-bottom: none; }
+
+  .btn-plan {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-plan-outline {
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+  }
+
+  .btn-plan-outline:hover { background: var(--navy); color: var(--cream); }
+
+  .btn-plan-solid {
+    background: var(--amber);
+    color: var(--navy);
+  }
+
+  .btn-plan-solid:hover { background: var(--amber-light); }
+
+  .session-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+    font-style: italic;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--cream-warm);
+  }
+
+  .testimonials-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonials-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    gap: 2rem;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.75rem;
+  }
+
+  .stars {
+    color: var(--amber);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--navy);
+    display: block;
+  }
+
+  .author-location {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .review-source {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+  }
+
+  /* BOOKING */
+  .booking {
+    background: var(--navy);
+    text-align: center;
+  }
+
+  .booking-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .booking .section-title { color: var(--cream); text-align: center; }
+  .booking .section-body { color: rgba(245,240,232,0.65); text-align: center; margin: 0 auto 2.5rem; }
+
+  .booking-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .btn-large {
+    padding: 1.1rem 2.75rem;
+    font-size: 1rem;
+  }
+
+  .booking-note {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.4);
+    font-style: italic;
+  }
+
+  .calendly-placeholder {
+    background: rgba(255,255,255,0.05);
+    border: 1px dashed rgba(200,146,42,0.3);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2.5rem;
+    color: rgba(245,240,232,0.35);
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #080F18;
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--amber); font-style: italic; }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--amber); }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .social-link:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+
+  .hero-right {
+    animation: fadeUp 0.7s ease 0.35s both;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2.5rem; }
+    .hero::before { display: none; }
+    .hero-right { align-items: center; }
+    .hero-photo-frame { max-width: 320px; }
+    .problem-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .method-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .bubbles-grid { grid-template-columns: repeat(2, 1fr); }
+    .bubble-card:nth-child(2), .bubble-card:nth-child(5) { margin-top: 0; }
+    .method-explainer { grid-template-columns: 1fr; gap: 1.5rem; }
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .podcast-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .testimonials-header { flex-direction: column; align-items: flex-start; }
+    footer { flex-direction: column; align-items: flex-start; padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Off Script <span>Spanish</span></div>
+  <ul>
+    <li><a href="#method">The Method</a></li>
+    <li><a href="#about">About Daniel</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#book" class="nav-cta">Book a class</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Now booking — limited spots</div>
+    <h1>Stop studying Spanish.<br><em>Start speaking it.</em></h1>
+    <p class="hero-sub">Real conversations. Real contexts. A methodology built around how language actually works — not how textbooks think it does.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary btn-large">Book your first session</a>
+      <a href="#method" class="btn-ghost">See the method</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-frame">
+      <div class="hero-photo-placeholder">
+        <div class="photo-icon">📸</div>
+        <p>Your photo goes here.<br>A warm, natural shot works best.</p>
+      </div>
+      <div class="hero-badge">
+        <span class="num">10+</span>
+        <span class="label">Years teaching</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Students taught</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">50</span>
+        <span class="stat-label">Min. per session</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">★ 5.0</span>
+        <span class="stat-label">Avg. rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="problem-grid">
+    <div>
+      <span class="section-tag">The real problem</span>
+      <h2 class="section-title">You know the grammar.<br><em>But you freeze</em><br>when it matters.</h2>
+      <p class="section-body">Traditional Spanish courses teach you the rules. They don't teach you to think in the language. So you study for months — and still can't hold a real conversation.</p>
+    </div>
+    <div class="problem-cards">
+      <div class="problem-card">
+        <div class="icon">📚</div>
+        <div>
+          <h4>Memorizing vocabulary lists that don't stick</h4>
+          <p>Words learned in isolation disappear fast. Without context, there's nothing for them to attach to.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🧠</div>
+        <div>
+          <h4>Translating in your head before speaking</h4>
+          <p>You're thinking in English and converting. That's why conversations feel exhausting and slow.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="icon">😶</div>
+        <div>
+          <h4>Freezing when a native speaker responds</h4>
+          <p>Real Spanish sounds nothing like the audio in your textbook. You weren't trained for the real thing.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📉</div>
+        <div>
+          <h4>Losing motivation after months of no progress</h4>
+          <p>Because you're measuring the wrong thing. Fluency isn't about rules — it's about communication.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="method" id="method">
+  <div class="method-inner">
+    <div class="method-header">
+      <div>
+        <span class="section-tag">The methodology</span>
+        <h2 class="section-title">Burbujas<br><em>Comunicativas</em></h2>
+      </div>
+      <p class="section-body">Every lesson is built around a real situation — not a grammar rule. You learn everything you need to communicate in that moment: the vocabulary, the structure, the intention. No memorization. Just practice.</p>
+    </div>
+
+    <div class="bubbles-grid">
+      <div class="bubble-card">
+        <span class="bubble-emoji">☕</span>
+        <h4>Ordering at a café</h4>
+        <p>Greetings, preferences, polite requests, small talk with the barista.</p>
+      </div>
+      <div class="bubble-card">
+        <span class="bubble-emoji">🤝</span>
+        <h4>Business meetings</h4>
+        <p>Introductions, proposals, negotiating, professional register.</p>
+      </div>
+      <div class="bubble-card">
+        <span class="bubble-emoji">🗺️</span>
+        <h4>Navigating a new city</h4>
+        <p>Directions, transportation, asking for help, reading signs.</p>
+      </div>
+      <div class="bubble-card">
+        <span class="bubble-emoji">🛒</span>
+        <h4>Shopping & markets</h4>
+        <p>Prices, quantities, bargaining, describing what you need.</p>
+      </div>
+      <div class="bubble-card">
+        <span class="bubble-emoji">🌦️</span>
+        <h4>Casual conversation</h4>
+        <p>Weather, news, opinions, connecting with native speakers.</p>
+      </div>
+      <div class="bubble-card">
+        <span class="bubble-emoji">📞</span>
+        <h4>Phone & digital comms</h4>
+        <p>Calls, messages, emails — the Spanish nobody teaches.</p>
+      </div>
+    </div>
+
+    <div class="method-explainer">
+      <div class="method-explainer-label">How the bubbles connect</div>
+      <p class="method-explainer-text">
+        Most courses teach you Spanish in isolated pieces. The Burbujas Comunicativas system works differently: <strong>as you master each context, it connects naturally to the next.</strong> Ordering coffee builds into small talk, which builds into expressing opinions, which builds into navigating a job interview. The result is a living network of skills — not a list of rules you have to consciously apply. <strong>You stop translating and start thinking in Spanish.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-photo">
+      <div class="about-photo-placeholder">
+        <div style="font-size:3rem;">👨‍🏫</div>
+        <p>A natural, friendly photo of you — not a formal headshot.</p>
+      </div>
+      <div class="about-photo-badge">
+        <span class="badge-icon">🎙️</span>
+        <div class="badge-text">Host of Off Script Spanish<br>Launching August 2025</div>
+      </div>
+    </div>
+    <div>
+      <span class="section-tag">About your teacher</span>
+      <h2 class="section-title">Hi, I'm <em>Daniel.</em></h2>
+      <p class="section-body" style="max-width:100%;">I've spent over a decade helping people not just learn Spanish — but actually use it. I got tired of watching students struggle with methods designed for classrooms, not conversations. So I built my own.</p>
+      <p class="section-body" style="max-width:100%; margin-top:1rem;">The Burbujas Comunicativas system was born from thousands of hours of real teaching, watching where students got stuck, and designing a path that actually gets them unstuck. My sessions are 50 minutes because that's the sweet spot — enough to go deep, not so long that your brain checks out.</p>
+      <div class="credentials">
+        <div class="credential">10+ years of professional Spanish teaching experience</div>
+        <div class="credential">Specialized in communicative and context-based methodologies</div>
+        <div class="credential">Creator of the Burbujas Comunicativas system</div>
+        <div class="credential">Host of Off Script Spanish podcast (launching August 2025)</div>
+        <div class="credential">Verified instructor on Preply with consistent 5-star reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="podcast" id="podcast">
+  <div class="podcast-inner">
+    <div>
+      <span class="section-tag" style="color:var(--amber);">Coming August 2025</span>
+      <h2 class="section-title">Off Script Spanish<br>— <em>the podcast</em></h2>
+      <p class="section-body">Real conversations. Unscripted situations. Spanish the way it actually sounds when nobody's performing for a textbook. Each episode drops you into a real-life context — and teaches you to navigate it.</p>
+    </div>
+    <div class="podcast-card">
+      <div class="podcast-art">🎙️</div>
+      <div class="launch-badge">⚡ Launching August 2025</div>
+      <h3>Off Script Spanish</h3>
+      <p class="tagline">Real contexts. Unfiltered Spanish.</p>
+      <div class="waitlist-form">
+        <input type="email" placeholder="your@email.com">
+        <button type="button">Join the waitlist → get early access</button>
+      </div>
+      <p style="font-size:0.72rem; color:rgba(245,240,232,0.3); margin-top:0.75rem; text-align:center; font-style:italic;">No spam. One email when it drops.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header">
+      <span class="section-tag">Investment</span>
+      <h2 class="section-title">Choose your<br><em>commitment level</em></h2>
+      <p class="section-body">All sessions are 50 minutes of focused, real-context Spanish. No filler. No re-teaching basics you already know.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">Single session</div>
+        <div class="price-amount"><sup>$</sup>55</div>
+        <div class="price-note">per session</div>
+        <span class="price-per">Try it before committing</span>
+        <ul class="features-list">
+          <li class="feature-item">1 × 50-minute session</li>
+          <li class="feature-item">Burbujas Comunicativas method</li>
+          <li class="feature-item">Session summary & notes</li>
+          <li class="feature-item">Tailored to your context</li>
+        </ul>
+        <a href="#book" class="btn-plan btn-plan-outline">Book a session</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-name">OffScript Flow</div>
+        <div class="price-amount"><sup>$</sup>245</div>
+        <div class="price-note">5 sessions — $49 each</div>
+        <span class="price-per" style="color:var(--amber-light);">Save $30 vs. single sessions</span>
+        <ul class="features-list">
+          <li class="feature-item">5 × 50-minute sessions</li>
+          <li class="feature-item">Burbujas Comunicativas method</li>
+          <li class="feature-item">Progress tracking between sessions</li>
+          <li class="feature-item">Custom context plan for you</li>
+          <li class="feature-item">Priority scheduling</li>
+        </ul>
+        <a href="#book" class="btn-plan btn-plan-solid">Get started</a>
+      </div>
+
+      <div class="price-card">
+        <div class="plan-name">OffScript Immersion</div>
+        <div class="price-amount"><sup>$</sup>450</div>
+        <div class="price-note">10 sessions — $45 each</div>
+        <span class="price-per">Deepest transformation</span>
+        <ul class="features-list">
+          <li class="feature-item">10 × 50-minute sessions</li>
+          <li class="feature-item">Burbujas Comunicativas method</li>
+          <li class="feature-item">Full communicative roadmap</li>
+          <li class="feature-item">Between-session practice materials</li>
+          <li class="feature-item">Priority scheduling</li>
+          <li class="feature-item">Early podcast access included</li>
+        </ul>
+        <a href="#book" class="btn-plan btn-plan-outline">Go all in</a>
+      </div>
+    </div>
+    <p class="session-note">All sessions scheduled through Calendly. Payment processed securely before your first session.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <div>
+        <span class="section-tag">What students say</span>
+        <h2 class="section-title">Real results from<br><em>real students</em></h2>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); max-width:280px; line-height:1.6; font-style:italic;">Reviews from Preply and Facebook. Replace these placeholders with your actual testimonials.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"After two years of apps and classes, I could finally hold a conversation after 4 sessions with Daniel. The method is completely different from anything else I've tried."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div>
+            <span class="author-name">Sarah K.</span>
+            <span class="author-location">🇺🇸 United States</span>
+            <div class="review-source">⭐ Verified Preply review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I needed Spanish for work meetings in Medellín. Daniel focused every single session on exactly what I needed. I went from freezing to actually contributing to conversations."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <span class="author-name">Marco R.</span>
+            <span class="author-location">🇨🇦 Canada</span>
+            <div class="review-source">⭐ Verified Preply review</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The Burbujas system clicked immediately. Learning Spanish through situations I actually encounter daily — not random vocabulary — made everything stick in a way nothing else had."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JL</div>
+          <div>
+            <span class="author-name">Julia L.</span>
+            <span class="author-location">🇬🇧 United Kingdom</span>
+            <div class="review-source">⭐ Facebook review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="booking-inner">
+    <span class="section-tag" style="color:var(--amber); display:block; text-align:center; margin-bottom:1rem;">Book your session</span>
+    <h2 class="section-title">Ready to speak<br><em>off script?</em></h2>
+    <p class="section-body">Pick a time that works for you. Sessions are 50 minutes. No prep needed — just show up ready to communicate.</p>
+    <div class="booking-actions">
+      <a href="https://calendly.com/spanishbydaniel" target="_blank" class="btn-primary btn-large">View available times →</a>
+      <p class="booking-note">Secure scheduling via Calendly. Spots fill fast.</p>
+    </div>
+    <div class="calendly-placeholder">
+      💡 Replace this block with your embedded Calendly widget:<br>
+      &lt;!-- Calendly inline widget begin --&gt;<br>
+      &lt;div class="calendly-inline-widget" data-url="https://calendly.com/YOUR-LINK" style="min-width:320px;height:630px;"&gt;&lt;/div&gt;<br>
+      &lt;script src="https://assets.calendly.com/assets/external/widget.js"&gt;&lt;/script&gt;<br>
+      &lt;!-- Calendly inline widget end --&gt;
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Off Script <span>Spanish</span></div>
+  <ul class="footer-links">
+    <li><a href="#method">The Method</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <div class="footer-social">
+    <a href="https://instagram.com/spanishbydaniel" target="_blank" class="social-link">IG</a>
+    <a href="https://tiktok.com/@spanishbydaniel" target="_blank" class="social-link">TK</a>
+    <a href="https://youtube.com/@spanishbydaniel" target="_blank" class="social-link">YT</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.bubble-card, .problem-card, .price-card, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
